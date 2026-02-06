@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Sanu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Montserrat',sans-serif;
+background:radial-gradient(circle,#2a0010,#000);
+color:white;
+cursor:none;
+}
+
+/* cinematic star background */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+opacity:0.8;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* luxury glass card */
+.card{
+background:rgba(20,20,20,0.5);
+backdrop-filter:blur(25px);
+border-radius:25px;
+padding:50px 30px;
+width:380px;
+text-align:center;
+border:1px solid rgba(255,215,0,0.5);
+box-shadow:0 0 120px rgba(255,0,80,0.4);
+animation:heartbeat 3s infinite;
+z-index:10;
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.03);}
+}
+
+.main-icon{
+font-size:120px;
+cursor:pointer;
+transition:0.6s;
+}
+
+.main-icon:hover{
+transform:scale(1.2) rotate(5deg);
+}
+
+/* bloom cinematic */
+.bloom{
+animation:bloom 1.2s forwards;
+}
+@keyframes bloom{
+0%{transform:scale(0) rotate(-120deg);opacity:0;}
+100%{transform:scale(1) rotate(0);opacity:1;}
+}
+
+/* gold shimmer title */
+h1{
+font-family:'Great Vibes',cursive;
+font-size:3.5rem;
+background:linear-gradient(90deg,#ffd700,#fff,#ffd700);
+background-size:200%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:shine 3s linear infinite;
+}
+
+@keyframes shine{
+0%{background-position:-200%;}
+100%{background-position:200%;}
+}
+
+.subtitle{
+letter-spacing:4px;
+color:#d4af37;
+margin-bottom:20px;
+}
+
+#dynamic-text{
+min-height:70px;
+font-style:italic;
+}
+
+/* luxury button */
+.btn{
+margin-top:20px;
+padding:15px 40px;
+border-radius:50px;
+border:1px solid gold;
+background:linear-gradient(135deg,#800020,#b3002d);
+color:white;
+cursor:pointer;
+position:relative;
+overflow:hidden;
+}
+
+.btn::after{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(90deg,transparent,#ffffff66,transparent);
+transition:0.6s;
+}
+.btn:hover::after{ left:100%; }
+
+/* floating particles */
+.particle{
+position:absolute;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* cursor glow trail */
+.cursor{
+position:fixed;
+pointer-events:none;
+font-size:18px;
+}
+
+#hidden{display:none;}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="initial">
+<div class="main-icon" onclick="start()">🥀</div>
+<div class="subtitle">For Sanu</div>
+<p style="color:#bbb">Touch the rose and begin our story</p>
+</div>
+
+<div id="hidden">
+<div class="main-icon bloom" onclick="next()">🌹</div>
+<h1>Happy Rose Day</h1>
+<div class="subtitle">My Beautiful Sanu</div>
+<p id="dynamic-text"></p>
+<button class="btn" onclick="next()">Charm Me Again</button>
+</div>
+
+</div>
+
+<script>
+
+/* create star background */
+for(let i=0;i<80;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.body.appendChild(star);
+}
+
+const lines=[
+"You are the poetry my soul was searching for.",
+"Every heartbeat writes your name inside me.",
+"I found forever when I found you.",
+"You turned my life into a beautiful story.",
+"My heart blooms only for you."
+];
+
+let index=0;
+
+function typeText(text){
+const el=document.getElementById("dynamic-text");
+el.innerHTML="";
+let i=0;
+let typing=setInterval(()=>{
+el.innerHTML+=text.charAt(i);
+i++;
+if(i>=text.length) clearInterval(typing);
+},35);
+}
+
+function start(){
+document.getElementById("initial").style.display="none";
+document.getElementById("hidden").style.display="block";
+typeText(lines[0]);
+heartExplosion(30);
+}
+
+function next(){
+index=Math.floor(Math.random()*lines.length);
+typeText(lines[index]);
+heartExplosion(20);
+}
+
+function heartExplosion(amount){
+const icons=['❤️','✨','🌹','💖'];
+for(let i=0;i<amount;i++){
+const p=document.createElement("div");
+p.className="particle";
+p.innerText=icons[Math.floor(Math.random()*icons.length)];
+p.style.left=Math.random()*100+"vw";
+p.style.fontSize=(Math.random()*25+15)+"px";
+p.style.animationDuration=(Math.random()*4+3)+"s";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),7000);
+}
+}
+
+/* mouse sparkle trail */
+document.addEventListener("mousemove",e=>{
+const c=document.createElement("div");
+c.className="cursor";
+c.innerText="✨";
+c.style.left=e.clientX+"px";
+c.style.top=e.clientY+"px";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),400);
+});
+
+</script>
+
+</body>
+</html>
